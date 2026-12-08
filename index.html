@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars Effect Shop</title>
+<meta name="claude:search" content="Klickbarer Entwurf eines Webshops für handgeschnittene analoge Collagen: Startseite, Galerie mit Filtern, Produktseite mit Original oder Fine-Art-Print, Seite für Cover-Art-Aufträge und Über-mich-Seite. Dunkler, kosmischer Look mit schräg aufgeklebten Bildern wie auf einem Collage-Tisch. Preise und Texte sind als Entwurf markiert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an artist's shop, warm and dreamy, never shouty
+   IDEA a collage table at night: works are cut-out paper pieces, taped down, slightly askew
+   PICTURE the hero is a live collage of her real works, layered and rotated with tape strips
+   COLOUR deep plum night ground, sunflower yellow support, coral accent, paper white for cards
+   TYPE DM Serif Display for names and titles, Karla for text and prices
+   LAYOUT laptop: title in a quiet column left, collage spreads wide right; phone: title, collage, buttons */
+:root{color-scheme:dark;--bg:#1d1328;--bg2:#271a35;--ink:#f6efe4;--mute:#cbbfd3;--sun:#f4b731;--coral:#ff6a4a;--paper:#fbf7ef;--pink:#3a2649;--line:#4a3559}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--sun);color:#2a1a08;font-size:14px;padding:8px max(5vw,16px);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.draft b{font-weight:700}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-family:"DM Serif Display",serif;font-size:26px;text-decoration:none;margin-right:auto}
+.logo i{color:var(--sun);font-style:italic}
+nav a.l{text-decoration:none;color:var(--mute);padding:10px 2px;font-weight:600}
+nav a.l.on,nav a.l:hover{color:var(--ink);box-shadow:inset 0 -2px var(--sun)}
+.cartbtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 15px Karla,sans-serif;cursor:pointer;min-height:44px}
+.cartbtn span{background:var(--coral);color:#fff;border-radius:999px;padding:0 8px;margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Karla,sans-serif;text-decoration:none;border:2px solid var(--sun);background:var(--sun);color:#2a1a08;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:19px;color:var(--mute);margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.table{position:relative;aspect-ratio:6/5}
+.piece{position:absolute;background:var(--paper);padding:7px 7px 22px;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .35s}
+.piece img{width:100%;height:100%;object-fit:cover}
+.piece::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(244,183,49,.75);transform:rotate(-4deg)}
+.piece:hover{transform:rotate(0) scale(1.03)!important;z-index:9}
+.note{font-size:14px;color:var(--mute)}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.cat{background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.cat img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.cat div{padding:18px 20px 22px}
+.cat p{color:var(--mute);margin:8px 0 0}
+.cat .from{color:var(--sun);font-weight:700;margin-top:12px;display:block}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+/* grid of works */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px;margin-top:28px}
+.card{text-decoration:none;display:block}
+.card .ph{background:var(--paper);padding:8px 8px 8px;box-shadow:0 8px 18px rgba(0,0,0,.35);transition:transform .3s}
+.card:nth-child(odd) .ph{transform:rotate(-1.2deg)}.card:nth-child(even) .ph{transform:rotate(1deg)}
+.card:hover .ph{transform:rotate(0) translateY(-4px)}
+.card img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.card h3{font-size:21px;margin-top:14px}
+.card .meta{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:15px;margin-top:4px}
+.card .meta b{color:var(--ink);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--pink);color:var(--ink)}
+.tag.sold{background:#5b2a2a}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px Karla,sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* product */
+.prod{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.bigph{background:var(--paper);padding:12px 12px 40px;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:rotate(-.8deg)}
+.bigph img{width:100%;max-height:78vh;object-fit:contain;background:#111}
+.back{display:inline-block;margin-bottom:18px;color:var(--mute);text-decoration:none;padding:10px 0}
+.price{font-size:34px;font-family:"DM Serif Display",serif;margin:14px 0 4px;white-space:nowrap}
+.opts{display:grid;gap:10px;margin:22px 0}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer;background:var(--bg2)}
+.opt input{accent-color:var(--sun);width:20px;height:20px;margin:0}
+.opt b{display:block}
+.opt small{color:var(--mute);font-size:14px}
+.opt .p{font-weight:700;white-space:nowrap}
+.opt.dis{opacity:.5;cursor:not-allowed}
+.opt:has(input:checked){border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}
+.facts{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{color:var(--mute)}
+/* cover art */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.ref{border-left:3px solid var(--sun);padding:6px 0 6px 16px}
+.ref b{display:block;font-size:18px}
+.ref span{color:var(--mute);font-size:15px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.pkg{background:var(--paper);color:#24182c;padding:26px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.pkg:nth-child(2){transform:rotate(-1deg);outline:3px solid var(--sun)}
+.pkg ul{padding-left:18px;margin:12px 0 0}
+.pkg .price{font-size:30px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px;counter-reset:s}
+.steps div{counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;margin-bottom:12px}
+form{display:grid;gap:14px;max-width:620px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:16px Karla,sans-serif;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);min-height:48px}
+.ok{background:var(--pink);border-radius:6px;padding:14px 16px;display:none}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.duo{position:relative;aspect-ratio:1}
+.yellow{background:var(--sun);color:#2a1a08}
+.yellow .note{color:#5a4210}
+.yellow .btn{background:#2a1a08;border-color:#2a1a08;color:var(--sun)}
+.yellow input{background:#fff7dc;color:#2a1a08;border-color:#c99512}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.news form{grid-template-columns:1fr auto;max-width:none}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+footer a{color:var(--mute);display:block;padding:4px 0}
+/* cart drawer */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;padding:22px}
+.drawer.on{transform:none}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:none}
+.shade.on{display:block}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;object-fit:cover}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;padding:6px 0;text-decoration:underline}
+.sum{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:18px 0}
+@media(max-width:900px){.cats,.pk{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero,.prod,.about,.news{grid-template-columns:minmax(0,1fr)}.news form{grid-template-columns:1fr}.cats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.card h3{font-size:18px}.card .meta{flex-direction:column;gap:0}nav a.l{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="draft"><span><b>Entwurf.</b> Vorschau, wie der Shop für Mars aussehen könnte. Alle Preise, Werktitel und Texte sind Platzhalter.</span><span>Bilder: Handyfotos der Originale. Im echten Shop kommen professionelle Scans.</span></div>
+<nav><div class="wrap">
+<a class="logo" href="#start">Mars <i>Effect</i></a>
+<a class="l" href="#start" data-v="start">Start</a>
+<a class="l" href="#galerie" data-v="galerie">Galerie</a>
+<a class="l" href="#cover-art" data-v="cover-art">Cover-Art</a>
+<a class="l" href="#ueber" data-v="ueber">Über mich</a>
+<button class="cartbtn" id="cartbtn" aria-label="Warenkorb öffnen">Warenkorb<span id="count">0</span></button>
+</div></nav>
+
+<main>
+<section class="view" id="v-start">
+ <div class="band"><div class="wrap hero">
+  <div>
+   <h1>Collage visions &amp; garden whispers</h1>
+   <p class="lead">Handgeschnittene, analoge Collagen aus Österreich. Jedes Original ist ein Unikat aus Papier, Schere und Leim. Dazu limitierte Fine-Art-Prints und Cover-Art für Musiker.</p>
+   <div class="btns"><a class="btn" href="#galerie">Zur Galerie</a><a class="btn ghost" href="#cover-art">Cover-Art anfragen</a></div>
+  </div>
+  <div class="table" id="heroTable" aria-label="Collage aus ausgewählten Werken"></div>
+ </div></div>
+ <div class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>Drei Wege zu einer Collage</h2>
+  <div class="cats">
+   <a class="cat" href="#galerie" data-f="original"><img src="img/moon-car.jpg" alt=""><div><h3>Originale</h3><p>Das handgeklebte Stück, signiert, mit Echtheitszertifikat. Gibt es genau einmal.</p><span class="from">ab € 190</span></div></a>
+   <a class="cat" href="#galerie" data-f="alle"><img src="img/glass-orb.jpg" alt=""><div><h3>Limitierte Prints</h3><p>Fine-Art-Druck auf Hahnemühle-Papier, nummeriert, Auflage 30 pro Motiv.</p><span class="from">ab € 39</span></div></a>
+   <a class="cat" href="#cover-art"><img src="img/banjo.jpg" alt=""><div><h3>Cover-Art</h3><p>Ein eigenes Collage-Cover für deine Single oder dein Album.</p><span class="from">ab € 350</span></div></a>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <div class="head"><h2>Neu auf dem Tisch</h2><a class="btn ghost" href="#galerie">Alle Werke</a></div>
+  <div class="grid" id="newGrid"></div>
+ </div></div>
+ <div class="band" style="background:var(--pink)"><div class="wrap about">
+  <div class="duo" id="coverDuo"></div>
+  <div>
+   <h2>Wenn Musik ein Gesicht bekommt</h2>
+   <p style="margin-top:16px">Vier Cover für die österreichische Band Struboskop, darunter das Album „Dreams“, und das Cover zu „Dandelion Kisses“ von Sonata Lee Cantata. Jede Collage entsteht aus dem Song heraus.</p>
+   <a class="btn" href="#cover-art">So läuft ein Cover-Auftrag</a>
+  </div>
+ </div></div>
+</section>
+
+<section class="view" id="v-galerie">
+ <div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(40px,6vw,64px)">Galerie</h1>
+  <p class="lead" style="color:var(--mute);margin-top:12px">Alle Motive als Print erhältlich. Wo das Original noch da ist, steht es dabei.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="allGrid"></div>
+ </div></div>
+</section>
+
+<section class="view" id="v-werk">
+ <div class="band"><div class="wrap">
+  <a class="back" href="#galerie">← Zurück zur Galerie</a>
+  <div class="prod">
+   <div class="bigph"><img id="pImg" alt=""></div>
+   <div>
+    <span class="tag" id="pTheme"></span>
+    <h1 id="pTitle" style="font-size:clamp(38px,5vw,58px);margin-top:12px"></h1>
+    <p class="note" style="margin-top:8px">Arbeitstitel, Entwurf</p>
+    <div class="price" id="pPrice"></div>
+    <div class="note" id="pNote"></div>
+    <div class="opts" id="pOpts" role="radiogroup" aria-label="Format wählen"></div>
+    <button class="btn" id="addBtn" style="width:100%">In den Warenkorb</button>
+    <div class="facts">
+     <div><span>Technik</span>Analoge Collage, handgeschnitten</div>
+     <div><span>Original</span>Papier auf Karton, ca. 21 × 29,7 cm</div>
+     <div><span>Prints</span>Giclée auf Hahnemühle Photo Rag, signiert</div>
+     <div><span>Versand</span>Flach verpackt, 3–5 Werktage (Entwurf)</div>
+    </div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<section class="view" id="v-cover-art">
+ <div class="band"><div class="wrap hero">
+  <div>
+   <h1 style="font-size:clamp(40px,6vw,68px)">Cover-Art aus Papier und Schere</h1>
+   <p class="lead">Dein Song bekommt eine eigene Welt. Handgemachte Collage, digitalisiert in Streaming- und Druckqualität.</p>
+   <a class="btn" href="#anfrage">Projekt anfragen</a>
+  </div>
+  <div class="table" id="coverTable"></div>
+ </div></div>
+ <div class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>Bereits erschienen</h2>
+  <div class="refs">
+   <div class="ref"><b>Summer Sun</b><span>Struboskop, Album „Dreams“</span></div>
+   <div class="ref"><b>Funkier Joint</b><span>Struboskop, Single</span></div>
+   <div class="ref"><b>Joy (feat. lilikay)</b><span>Struboskop, Single</span></div>
+   <div class="ref"><b>Up To You</b><span>Struboskop, Single</span></div>
+   <div class="ref"><b>Dandelion Kisses</b><span>Sonata Lee Cantata</span></div>
+  </div>
+  <p class="note" style="margin-top:18px">Im echten Shop stehen hier die Cover selbst, mit Freigabe der Bands.</p>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Pakete</h2>
+  <p class="note" style="margin-top:8px">Preise sind Entwurf und werden mit Mars festgelegt.</p>
+  <div class="pk">
+   <div class="pkg"><h3>Single</h3><div class="price">€ 350</div><ul><li>1 Collage-Cover</li><li>Datei 3000 × 3000 px</li><li>1 Korrekturrunde</li></ul></div>
+   <div class="pkg"><h3>Single + Original</h3><div class="price">€ 520</div><ul><li>Alles aus „Single“</li><li>Die Original-Collage gehört dir</li><li>Social-Formate (Story, Post)</li></ul></div>
+   <div class="pkg"><h3>Album / EP</h3><div class="price">ab € 800</div><ul><li>Cover + Rückseite</li><li>Visuals für Singles</li><li>Druckdaten für Vinyl/CD</li></ul></div>
+  </div>
+ </div></div>
+ <div class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>So läuft es ab</h2>
+  <div class="steps">
+   <div><h3>Hören</h3><p>Du schickst den Song. Mars hört ihn, bis Bilder kommen.</p></div>
+   <div><h3>Sammeln</h3><p>Fundstücke aus Magazinen und Büchern, erste Skizze.</p></div>
+   <div><h3>Kleben</h3><p>Die Collage entsteht von Hand, du siehst Zwischenstände.</p></div>
+   <div><h3>Scannen</h3><p>Hochaufgelöster Scan, fertige Dateien für alle Plattformen.</p></div>
+  </div>
+ </div></div>
+ <div class="band" id="anfrage"><div class="wrap">
+  <h2>Projekt anfragen</h2>
+  <form id="coverForm" style="margin-top:22px">
+   <label for="cfName">Name oder Band<input id="cfName" required></label>
+   <label for="cfMail">E-Mail<input id="cfMail" type="email" required></label>
+   <label for="cfType">Was erscheint?<select id="cfType"><option>Single</option><option>EP</option><option>Album</option></select></label>
+   <label for="cfMsg">Erzähl vom Song<textarea id="cfMsg" rows="4"></textarea></label>
+   <button class="btn" type="submit">Anfrage senden</button>
+   <div class="ok" id="cfOk">Vorschau: Das Formular ist noch nicht verbunden. Im echten Shop landet die Anfrage direkt bei Mars.</div>
+  </form>
+ </div></div>
+</section>
+
+<section class="view" id="v-ueber">
+ <div class="band"><div class="wrap about">
+  <div class="duo" id="aboutDuo"></div>
+  <div>
+   <h1 style="font-size:clamp(40px,6vw,64px)">Always on the fresh side of life</h1>
+   <p style="margin-top:20px">Ich bin Mars. Ich schneide Welten aus Papier: Planeten, Schmetterlinge, alte Fotografien, Gärten und Ozeane, die so nie zusammen existiert haben. Jede Collage beginnt mit einem Stapel Fundstücke und endet mit einem Bild, das eine eigene Geschichte erzählt.</p>
+   <p>Meine Wurzeln liegen in Österreich und Bosnien, mein Herz schlägt für Musik. Darum gestalte ich auch Cover für Bands, die ich liebe.</p>
+   <p class="note">Entwurfstext auf Basis ihres Instagram-Profils. Wird mit Mars gemeinsam geschrieben.</p>
+   <div class="btns" style="margin-top:18px"><a class="btn" href="#galerie">Werke ansehen</a><a class="btn ghost" href="https://www.instagram.com/mars_effect1/">Instagram</a></div>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<section class="band yellow"><div class="wrap news">
+ <div><h2>Neue Collagen zuerst sehen</h2><p class="note" style="margin-top:10px">Einmal im Monat: neue Originale, bevor sie auf Instagram sind.</p></div>
+ <form id="newsForm"><input id="nfMail" type="email" placeholder="deine@email.at" aria-label="E-Mail" required><button class="btn" type="submit">Eintragen</button><div class="ok" id="nfOk" style="grid-column:1/-1;background:#fff3c4">Vorschau: Newsletter noch nicht verbunden.</div></form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><div class="logo">Mars <i>Effect</i></div><p class="note" style="margin-top:8px">Handgemachte Collagen aus Österreich.</p></div>
+ <div><b>Shop</b><a href="#galerie">Galerie</a><a href="#cover-art">Cover-Art</a><a href="#ueber">Über mich</a></div>
+ <div><b>Rechtliches</b><a href="#start">Impressum (folgt)</a><a href="#start">AGB &amp; Widerruf (folgt)</a><a href="#start">Versand (folgt)</a></div>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Warenkorb">
+ <div class="head"><h2 style="font-size:32px">Warenkorb</h2><button class="x" id="closeCart">Schliessen</button></div>
+ <div id="lines" style="flex:1;overflow:auto;margin-top:12px"></div>
+ <div class="sum"><span>Summe</span><span id="total">€ 0</span></div>
+ <button class="btn" id="checkout">Zur Kasse</button>
+ <div class="ok" id="coOk" style="margin-top:12px">Vorschau: Hier kommt der eigene Checkout mit Zahlungsanbieter (z. B. Stripe), selbst gebaut.</div>
+</aside>
+
+<script>
+{
+const W=[
+ {id:"mondbanjo",t:"Mondbanjo",img:"banjo",th:"Kosmos",o:240,sold:false},
+ {id:"bluetenkoenigin",t:"Blütenkönigin",img:"butterfly-queen",th:"Kosmos",o:260,sold:false},
+ {id:"glaskugel",t:"Glaskugel im Sturm",img:"blue-orb",th:"Kosmos",o:220,sold:true},
+ {id:"blaue-fluegel",t:"Blaue Flügel",img:"blue-wings",th:"Natur",o:280,sold:false},
+ {id:"jahrmarkt",t:"Jahrmarkt der Planeten",img:"carnival",th:"Traum",o:240,sold:false},
+ {id:"wolken",t:"Über den Wolken",img:"clouds",th:"Traum",o:220,sold:false},
+ {id:"falterbluete",t:"Falterblüte",img:"flower-moth",th:"Natur",o:200,sold:false},
+ {id:"astronomin",t:"Kleine Astronomin",img:"girl-planet",th:"Kosmos",o:210,sold:true},
+ {id:"goldene-sphaere",t:"Goldene Sphäre",img:"glass-orb",th:"Kosmos",o:190,sold:false},
+ {id:"feuertempel",t:"Feuertempel",img:"lava-temple",th:"Kosmos",o:320,sold:false},
+ {id:"spaetschicht",t:"Spätschicht",img:"moon-car",th:"Retro",o:230,sold:false},
+ {id:"pilzgalaxie",t:"Pilzgalaxie",img:"mushrooms",th:"Kosmos",o:260,sold:false},
+ {id:"rosa-abend",t:"Rosa Abend",img:"pink-sun",th:"Retro",o:200,sold:false},
+ {id:"faden",t:"Der rote Faden",img:"ribbon",th:"Figur",o:210,sold:true},
+ {id:"savanne",t:"Savanne",img:"safari",th:"Natur",o:240,sold:false},
+ {id:"spirale",t:"Spirale",img:"spiral",th:"Kosmos",o:190,sold:false},
+ {id:"mondschaukel",t:"Mondschaukel",img:"swing",th:"Traum",o:230,sold:false},
+ {id:"himmelsfenster",t:"Fenster zum Himmel",img:"window",th:"Kosmos",o:280,sold:false},
+ {id:"goldener-huegel",t:"Goldener Hügel",img:"golden-hill",th:"Figur",o:260,sold:false},
+ {id:"roter-mond",t:"Roter Mond",img:"red-moon",th:"Figur",o:280,sold:false}
+];
+const PRINTS=[{k:"a4",n:"Print A4",d:"Nummeriert, Auflage 30",p:39},{k:"a3",n:"Print A3",d:"Nummeriert, Auflage 30",p:59},{k:"a2",n:"Print A2",d:"Nummeriert, Auflage 15",p:89}];
+const $=s=>document.querySelector(s);
+const eur=n=>"€ "+n;
+const src=w=>"img/"+w.img+".jpg";
+let cart=[];try{cart=JSON.parse(localStorage.getItem("mars-cart")||"[]")}catch(e){}
+let filter="alle";let cur=null;
+
+const card=w=>`<a class="card" href="#werk-${w.id}"><div class="ph"><img src="${src(w)}" alt="${w.t}" loading="lazy"></div><h3>${w.t}</h3><div class="meta"><span>${w.sold?'<span class="tag sold">Original verkauft</span>':'Original <b>'+eur(w.o)+'</b>'}</span><span>Print ab <b>${eur(39)}</b></span></div></a>`;
+
+const lay=(el,list,spots)=>{el.innerHTML=list.map((w,i)=>{const s=spots[i];return `<a class="piece" href="#werk-${w.id}" style="left:${s[0]}%;top:${s[1]}%;width:${s[2]}%;height:${s[3]}%;transform:rotate(${s[4]}deg);z-index:${s[5]}"><img src="${src(w)}" alt="${w.t}"></a>`}).join("")};
+const byId=id=>W.find(w=>w.id===id);
+lay($("#heroTable"),["feuertempel","falterbluete","savanne","himmelsfenster","goldene-sphaere","spirale"].map(byId),[[2,4,34,52,-6,2],[34,0,32,42,4,3],[64,6,34,48,-3,2],[6,50,30,46,5,4],[36,44,30,40,-4,5],[64,52,34,44,3,4]]);
+lay($("#coverTable"),["mondbanjo","pilzgalaxie","spirale"].map(byId),[[4,6,44,60,-5,2],[46,0,44,56,4,3],[26,44,46,52,-2,4]]);
+lay($("#coverDuo"),["mondbanjo","jahrmarkt"].map(byId),[[4,6,52,70,-5,2],[42,24,52,70,4,3]]);
+lay($("#aboutDuo"),["astronomin","mondschaukel","falterbluete"].map(byId),[[2,4,48,62,-5,2],[48,0,48,58,4,3],[22,40,50,56,-2,4]]);
+
+$("#newGrid").innerHTML=["pilzgalaxie","mondbanjo","glaskugel","spaetschicht"].map(byId).map(card).join("");
+
+const THEMES=["alle","original","Kosmos","Natur","Traum","Retro","Figur"];
+const lbl={alle:"Alle",original:"Original verfügbar"};
+const renderGal=()=>{
+ $("#chips").innerHTML=THEMES.map(t=>`<button class="chip${t===filter?" on":""}" data-t="${t}">${lbl[t]||t}</button>`).join("");
+ const list=W.filter(w=>filter==="alle"||(filter==="original"?!w.sold:w.th===filter));
+ $("#allGrid").innerHTML=list.map(card).join("");
+};
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.t;renderGal()});
+document.querySelectorAll(".cat[data-f]").forEach(a=>a.addEventListener("click",()=>{filter=a.dataset.f}));
+
+const renderProd=w=>{
+ cur=w;$("#pImg").src=src(w);$("#pImg").alt=w.t;$("#pTitle").textContent=w.t;$("#pTheme").textContent=w.th;
+ const opts=[{k:"orig",n:"Original",d:w.sold?"Bereits verkauft":"Unikat, signiert, mit Zertifikat",p:w.o,dis:w.sold},...PRINTS];
+ $("#pOpts").innerHTML=opts.map((o,i)=>`<label class="opt${o.dis?" dis":""}"><input type="radio" name="fmt" value="${o.k}" ${o.dis?"disabled":""}><span><b>${o.n}</b><small>${o.d}</small></span><span class="p">${eur(o.p)}</span></label>`).join("");
+ const first=$("#pOpts input:not([disabled])");first.checked=true;upd();
+};
+const sel=()=>{const k=$("#pOpts input:checked").value;return k==="orig"?{k,n:"Original",p:cur.o}:PRINTS.find(p=>p.k===k)};
+const upd=()=>{const s=sel();$("#pPrice").textContent=eur(s.p);$("#pNote").textContent=s.k==="orig"?"Einzelstück. Inkl. MwSt., zzgl. Versand (Entwurf)":"Inkl. MwSt., zzgl. Versand (Entwurf)"};
+$("#pOpts").addEventListener("change",upd);
+
+const save=()=>{try{localStorage.setItem("mars-cart",JSON.stringify(cart))}catch(e){}};
+const renderCart=()=>{
+ $("#count").textContent=cart.length;
+ $("#lines").innerHTML=cart.length?cart.map((c,i)=>{const w=byId(c.id);return w?`<div class="line"><img src="${src(w)}" alt=""><div><b>${w.t}</b><br><span class="note">${c.n}</span><br><button class="x" data-i="${i}">Entfernen</button></div><b style="white-space:nowrap">${eur(c.p)}</b></div>`:""}).join(""):'<p class="note">Noch leer. Stöbere in der Galerie.</p>';
+ $("#total").textContent=eur(cart.reduce((a,c)=>a+c.p,0));
+};
+const open=v=>{$("#drawer").classList.toggle("on",v);$("#shade").classList.toggle("on",v)};
+$("#addBtn").addEventListener("click",()=>{const s=sel();if(s.k==="orig"&&cart.some(c=>c.id===cur.id&&c.k==="orig")){open(true);return}cart.push({id:cur.id,k:s.k,n:s.n,p:s.p});save();renderCart();open(true)});
+$("#lines").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;cart.splice(+b.dataset.i,1);save();renderCart()});
+$("#cartbtn").addEventListener("click",()=>open(true));
+$("#closeCart").addEventListener("click",()=>open(false));
+$("#shade").addEventListener("click",()=>open(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+$("#checkout").addEventListener("click",()=>{$("#coOk").style.display="block"});
+[["#coverForm","#cfOk"],["#newsForm","#nfOk"]].forEach(([f,o])=>$(f).addEventListener("submit",e=>{e.preventDefault();$(o).style.display="block"}));
+
+const route=()=>{
+ const h=location.hash.slice(1)||"start";
+ let v=h;
+ if(h.startsWith("werk-")){const w=byId(h.slice(5));if(w){v="werk";renderProd(w)}else v="galerie"}
+ if(h==="anfrage")v="cover-art";
+ if(!document.getElementById("v-"+v))v="start";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="werk"&&a.dataset.v==="galerie")));
+ if(v==="galerie")renderGal();
+ if(h==="anfrage")$("#anfrage").scrollIntoView();else window.scrollTo(0,0);
+};
+window.addEventListener("hashchange",route);
+renderCart();route();
+}
+</script>
+</body>
+</html>
