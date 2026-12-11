@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative with nature Shop</title>
+<meta name="claude:search" content="Klickbarer Entwurf eines Webshops für Naturfloristik: Kränze, Weidenherzen, Moosbilder und Miniaturgärten, dazu Anleitungen, Videokurse und Workshops. Mit Shop-Filtern, Produktseite, Wunschstück-Anfrage und Warenkorb. Heller Look wie ein Herbarium: Stücke hängen auf Leinen, mit Papieranhängern, in Moosgrün und Honiggelb. Preise und Texte sind Platzhalter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA a herbarium board: each piece is pinned on linen with a little paper tag
+   COLOUR moss green dominant, linen ground, honey accent; night = forest floor */
+:root{color-scheme:light dark;
+--bg:light-dark(#f1efe6,#141b15);--bg2:light-dark(#e6e6d6,#1c261d);--ink:light-dark(#1d271e,#eceadf);--mute:light-dark(#566256,#b3bcab);
+--moss:light-dark(#2f4b33,#233a27);--mossink:#f1efe6;--honey:#e2a83a;--paper:light-dark(#fbfaf4,#f3f0e4);--line:light-dark(#cfd0bd,#33422f);--leaf:#6f8d4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%236f8d4e' opacity='.06'%3E%3Cpath d='M40 190C40 140 60 100 100 80 98 130 78 168 40 190Z'/%3E%3Cpath d='M170 70c-30-4-48-24-52-52 30 4 48 24 52 52Z'/%3E%3Cellipse cx='160' cy='170' rx='8' ry='20' transform='rotate(35 160 170)'/%3E%3Cellipse cx='60' cy='50' rx='6' ry='16' transform='rotate(-30 60 50)'/%3E%3C/g%3E%3C/svg%3E") var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:23px}
+h1 i,h2 i{font-style:italic}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{background:var(--honey);color:#2a1d05;font-size:14px;padding:8px max(5vw,16px);display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:space-between}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-family:Fraunces,serif;font-size:24px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{color:var(--leaf)}
+nav a.l{text-decoration:none;color:var(--mute);padding:10px 2px;font-weight:600}
+nav a.l.on,nav a.l:hover{color:var(--ink);box-shadow:inset 0 -2px var(--leaf)}
+.cartbtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer;min-height:44px}
+.cartbtn span{background:var(--moss);color:var(--mossink);border-radius:999px;padding:0 8px;margin-left:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px "Nunito Sans",sans-serif;text-decoration:none;border:2px solid var(--honey);background:var(--honey);color:#2a1d05;cursor:pointer}
+.btn.ghost{background:none;color:inherit;border-color:currentColor}
+.btn:hover{filter:brightness(1.06)}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+.note{font-size:14px;color:var(--mute)}
+/* hero */
+.hero,.green{background:linear-gradient(rgba(22,40,24,.62),rgba(22,40,24,.78)),url(img/bg-hero.jpg) center/cover var(--moss);color:var(--mossink)}
+.hero h1,.hero h2,.hero .lead{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:19px;opacity:.88;margin:20px 0 28px}
+.hero .note{color:#c9d3bf}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.board{position:relative;aspect-ratio:6/5;background:url(img/bg-moss.jpg) center/cover #3d5a2e;border-radius:10px;box-shadow:inset 0 0 70px rgba(10,25,8,.55),0 20px 40px rgba(0,0,0,.25)}
+.pin{position:absolute;background:var(--paper);padding:8px 8px 30px;box-shadow:0 10px 22px rgba(20,25,10,.35);transition:transform .35s;text-decoration:none;color:#2b3326}
+.pin::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6d27a,#b97f12);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.pin .art{width:100%;height:100%}
+.pin small{position:absolute;left:10px;bottom:6px;font:italic 15px Fraunces,serif}
+.pin:hover{transform:rotate(0) scale(1.03)!important;z-index:9}
+.art{background:var(--t,#e9ecdc);overflow:hidden}
+.art svg{width:100%;height:100%}
+.art.pf{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.art.pf span{grid-area:1/1;align-self:end;justify-self:start;margin:8px;background:rgba(255,255,255,.85);color:#3a4434;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px}
+.art.pf svg{grid-area:1/1;height:100%}
+/* cats */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.cat{background:var(--paper);color:#1d271e;border-radius:6px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(30,40,20,.12)}
+.cat .art{aspect-ratio:4/3}
+.cat div.t{padding:18px 20px 22px}
+.cat p{color:#566256;margin:8px 0 0}
+.cat b{color:#2f4b33;display:block;margin-top:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:30px 22px;margin-top:28px}
+.card{text-decoration:none;display:block;position:relative}
+.card .ph{background:var(--paper);padding:8px;box-shadow:0 8px 18px rgba(30,40,20,.18);transition:transform .3s}
+.card:nth-child(odd) .ph{transform:rotate(-1deg)}.card:nth-child(even) .ph{transform:rotate(.9deg)}
+.card:hover .ph{transform:rotate(0) translateY(-4px)}
+.card .art{aspect-ratio:4/5}
+.card h3{font-size:21px;margin-top:14px}
+.card .meta{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:15px;margin-top:4px}
+.card .meta b{color:var(--ink);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--bg2);color:var(--ink)}
+.tag.sold{background:#7a3b3b;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.chip.on{background:var(--moss);color:var(--mossink);border-color:var(--moss)}
+/* product */
+.prod{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.big{background:var(--paper);padding:12px 12px 44px;box-shadow:0 18px 40px rgba(30,40,20,.25);transform:rotate(-.6deg)}
+.big .art{aspect-ratio:4/5}
+.back{display:inline-block;margin-bottom:16px;color:var(--mute);text-decoration:none;padding:10px 0}
+.price{font:400 34px Fraunces,serif;margin:14px 0 4px;white-space:nowrap}
+.opts{display:grid;gap:10px;margin:22px 0}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:14px 16px;cursor:pointer;background:var(--bg2)}
+.opt input{accent-color:var(--moss);width:20px;height:20px;margin:0}
+.opt b{display:block}.opt small{color:var(--mute);font-size:14px}
+.opt .p{font-weight:700;white-space:nowrap}
+.opt:has(input:checked){border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+.facts{border-top:1px solid var(--line);margin-top:26px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span{color:var(--mute)}
+/* steps, forms */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px}
+.steps div{border-top:2px solid var(--leaf);padding-top:14px}
+.steps h3{font-size:22px;margin-bottom:8px}
+form{display:grid;gap:14px;max-width:620px}
+label{font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:#1d271e;min-height:48px}
+.ok{background:var(--bg2);border-left:3px solid var(--leaf);padding:12px 16px;display:none}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.quote{font:italic 400 clamp(26px,3.4vw,38px)/1.2 Fraunces,serif;margin:0 0 18px}
+
+.green .note{color:#c9d3bf}
+.green input{background:#f1efe6}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.news form{grid-template-columns:1fr auto;max-width:none}
+.news .ok{grid-column:1/-1;background:#f1efe6;color:#1d271e}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+footer{border-top:1px solid var(--line)}
+footer a{color:var(--mute);display:block;padding:5px 0}
+/* cart */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;padding:22px}
+.drawer.on{transform:none}
+.shade{position:fixed;inset:0;background:rgba(10,15,8,.5);z-index:30;display:none}.shade.on{display:block}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .art{width:64px;height:64px}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:14px;padding:6px 0;text-decoration:underline;min-height:32px}
+.sum{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin:18px 0}
+@media(max-width:900px){.cats{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero .wrap,.prod,.split,.news{grid-template-columns:minmax(0,1fr)}.news form{grid-template-columns:1fr}}
+@media(max-width:600px){.draft span+span{display:none}.logo{flex:1 1 100%;order:-2;padding-right:100px;font-size:21px}.cartbtn{order:-1;position:absolute;right:max(5vw,16px);top:8px}nav .wrap{position:relative;gap:0 18px;padding-top:12px;padding-bottom:4px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.card h3{font-size:18px}.card .meta{flex-direction:column;gap:0}nav a.l{font-size:15px}.pin small{display:none}.pin{padding-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.pin img,.card img,.cat img,.big img,.line img{width:100%;height:100%;object-fit:cover}
+.card .ph img{aspect-ratio:4/5}.cat img{aspect-ratio:4/3}.big img{aspect-ratio:4/5;object-fit:cover}.line img{width:64px;height:64px}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.offer{background:var(--paper);color:#1d271e;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 16px rgba(30,40,20,.12)}
+.offer img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.offer div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.offer .k{font-size:13px;font-weight:700;color:#4d6b39}
+.offer p{color:#566256;margin:0;font-size:15px}
+.offer b{font:400 26px Fraunces,serif;margin-top:auto;padding-top:8px}
+.ladder{display:grid;gap:10px;margin-top:26px}
+.rung{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center}
+.rung .bar{background:var(--leaf);color:#fff;border-radius:4px;padding:12px 16px;font-weight:700}
+.rung p{margin:0;color:var(--mute)}
+@media(max-width:900px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<div class="draft"><span><b>Entwurf.</b> So könnte Leas Shop aussehen. Fotos von ihrem Instagram, Namen, Preise und Texte sind Platzhalter.</span><span>Im echten Shop kommen bessere Fotos.</span></div>
+<nav><div class="wrap">
+<a class="logo" href="#start"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C20 22 26 10 36 5 34 20 28 31 20 36Z" fill="#6f8d4e"/><path d="M20 36C20 24 14 14 5 10 6 23 12 32 20 36Z" fill="#2f4b33"/></svg><span>creative <i>with nature</i></span></a>
+<a class="l" href="#start" data-v="start">Start</a>
+<a class="l" href="#shop" data-v="shop">Shop</a>
+<a class="l" href="#lernen" data-v="lernen">Selber machen</a>
+<a class="l" href="#wunschstueck" data-v="wunschstueck">Wunschstück</a>
+<a class="l" href="#ueber" data-v="ueber">Über Lea</a>
+<button class="cartbtn" id="cartbtn" aria-label="Warenkorb öffnen">Korb<span id="count">0</span></button>
+</div></nav>
+
+<main>
+<section class="view" id="v-start">
+ <div class="band hero"><div class="wrap">
+  <div>
+   <h1>Kränze, Moos und kleine Gärten. <i>Alles selbst gemacht.</i></h1>
+   <p class="lead">Naturfloristik von Hand: Türkränze, Weidenherzen, Moosbilder und Miniaturgärten. Jedes Stück ein Unikat aus dem, was draussen wächst.</p>
+   <div class="btns"><a class="btn" href="#shop">Zum Shop</a><a class="btn ghost" href="#lernen">Selber machen lernen</a></div>
+  </div>
+  <div class="board" id="heroBoard" aria-label="Ausgewählte Stücke auf einer Leinwand"></div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <h2>Was du hier findest</h2>
+  <div class="cats" id="cats" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
+ </div></div>
+
+ <div class="band" style="background:var(--bg2)"><div class="wrap">
+  <div class="head"><h2>Frisch gebunden</h2><a class="btn ghost" href="#shop">Alle Stücke</a></div>
+  <div class="grid" id="newGrid"></div>
+ </div></div>
+
+ <div class="band hero"><div class="wrap">
+  <div>
+   <h2>Nicht nur kaufen. <i>Selber machen.</i></h2>
+   <p class="lead" style="font-size:18px">Anleitungen zum Download, Videokurse und Workshops vor Ort. So zeigt Lea, wie ein Moosbild oder ein Weidenherz entsteht.</p>
+   <a class="btn" href="#lernen">Kurse und Anleitungen</a>
+  </div>
+  <div class="board" id="learnBoard"></div>
+ </div></div>
+
+ <div class="band"><div class="wrap split">
+  <div class="board" id="slowBoard" style="aspect-ratio:1"></div>
+  <div>
+   <p class="quote">„My peace.“</p>
+   <h2>Gemacht, wenn es sich richtig anfühlt</h2>
+   <p style="margin-top:16px">Kein Fliessband, keine Massenware. Neue Stücke kommen mit den Jahreszeiten. Wer sie zuerst sehen will, trägt sich unten ein.</p>
+   <p class="note">Entwurfstext. Wird mit Lea in ihren Worten geschrieben.</p>
+   <a class="btn" href="#ueber" style="margin-top:6px">Mehr über Lea</a>
+  </div>
+ </div></div>
+</section>
+
+<section class="view" id="v-shop">
+ <div class="band"><div class="wrap">
+  <h1 style="font-size:clamp(40px,6vw,64px)">Shop</h1>
+  <p class="note" style="margin-top:12px;font-size:16px">Jedes Stück ein Unikat. Was weg ist, ist weg.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="allGrid"></div>
+ </div></div>
+</section>
+
+<section class="view" id="v-stueck">
+ <div class="band"><div class="wrap">
+  <a class="back" href="#shop">← Zurück zum Shop</a>
+  <div class="prod">
+   <div class="big"><img id="pImg" alt=""></div>
+   <div>
+    <span class="tag" id="pCat"></span>
+    <h1 id="pTitle" style="font-size:clamp(38px,5vw,58px);margin-top:12px"></h1>
+    <p class="note" style="margin-top:8px">Arbeitstitel, Entwurf</p>
+    <div class="price" id="pPrice"></div>
+    <div class="note">Inkl. MwSt., zzgl. Versand (Entwurf)</div>
+    <div class="opts" id="pOpts" role="radiogroup" aria-label="Variante wählen"></div>
+    <button class="btn" id="addBtn" style="width:100%">In den Korb</button>
+    <div class="facts">
+     <div><span>Material</span><span id="pMat" style="color:inherit"></span></div>
+     <div><span>Herkunft</span>Von Hand gebunden, Schweiz</div>
+     <div><span>Lieferung</span>Abholen oder gut verpackt per Post (Entwurf)</div>
+    </div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<section class="view" id="v-lernen">
+ <div class="band hero"><div class="wrap">
+  <div>
+   <h1 style="font-size:clamp(40px,6vw,66px)">Selber <i>machen</i></h1>
+   <p class="lead">Was Lea mit den Händen kann, lässt sich zeigen. Einmal aufgenommen, verkauft sich eine Anleitung immer wieder, auch wenn sie gerade keinen Kranz bindet.</p>
+   <a class="btn" href="#angebote">Angebote ansehen</a>
+  </div>
+  <div class="board" id="lernBoard"></div>
+ </div></div>
+ <div class="band" id="angebote"><div class="wrap">
+  <h2>Vier Wege, Wissen zu verkaufen</h2>
+  <p class="note" style="margin-top:8px">Ideen für Lea. Preise sind Richtwerte zum Besprechen, nichts davon gibt es schon.</p>
+  <div class="offers" id="offers"></div>
+ </div></div>
+ <div class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>So wird aus Instagram ein Business</h2>
+  <p style="margin-top:12px">Jede Stufe ist ein kleiner Schritt für die Kundin. Wer gratis etwas gelernt hat, kauft eher die Anleitung. Wer eine Anleitung hatte, bucht eher den Workshop.</p>
+  <div class="ladder" id="ladder"></div>
+ </div></div>
+ <div class="band green"><div class="wrap split">
+  <div><h2>Gratis: Dein erstes Moosbild</h2></div>
+  <form id="leadForm" style="grid-template-columns:1fr auto;max-width:none">
+   <input id="lfMail" type="email" placeholder="deine@email.ch" aria-label="E-Mail" required>
+   <button class="btn" type="submit">Anleitung holen</button>
+   <div class="ok" id="lfOk" style="grid-column:1/-1;background:#f1efe6;color:#1d271e">Vorschau: Hier käme die Gratis-Anleitung per Mail. Das ist der Einstieg in Leas Mailliste.</div>
+  </form>
+ </div></div>
+</section>
+
+<section class="view" id="v-wunschstueck">
+ <div class="band hero"><div class="wrap">
+  <div>
+   <h1 style="font-size:clamp(40px,6vw,68px)">Dein <i>Wunschstück</i></h1>
+   <p class="lead">Ein Türkranz in deinen Farben, ein Herz zur Hochzeit, ein Miniaturgarten als Geschenk. Erzähl Lea deine Idee.</p>
+   <a class="btn" href="#anfrage">Anfrage stellen</a>
+   <p class="note" style="margin-top:18px">Diese Seite gibt es nur, wenn Lea Aufträge annehmen will.</p>
+  </div>
+  <div class="board" id="wishBoard"></div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>So läuft es ab</h2>
+  <div class="steps">
+   <div><h3>Erzählen</h3><p>Du schreibst, was du dir vorstellst und für wen es ist.</p></div>
+   <div><h3>Sammeln</h3><p>Lea sucht Moos, Zapfen, Weide und Blüten dazu.</p></div>
+   <div><h3>Binden</h3><p>Dein Stück entsteht von Hand. Du bekommst ein Foto, bevor es rausgeht.</p></div>
+   <div><h3>Ankommen</h3><p>Abholen oder gut verpackt per Post.</p></div>
+  </div>
+ </div></div>
+ <div class="band" id="anfrage" style="background:var(--bg2)"><div class="wrap">
+  <h2>Anfrage stellen</h2>
+  <form id="wishForm" style="margin-top:22px">
+   <label for="wfName">Name<input id="wfName" required></label>
+   <label for="wfMail">E-Mail<input id="wfMail" type="email" required></label>
+   <label for="wfWhat">Was soll es sein?<select id="wfWhat"><option>Kranz</option><option>Herz aus Weide</option><option>Moosbild</option><option>Miniaturgarten</option><option>Etwas anderes</option></select></label>
+   <label for="wfMsg">Deine Idee<textarea id="wfMsg" rows="4"></textarea></label>
+   <button class="btn" type="submit">Anfrage senden</button>
+   <div class="ok" id="wfOk">Vorschau: Das Formular ist noch nicht verbunden. Im echten Shop landet die Anfrage direkt bei Lea.</div>
+  </form>
+ </div></div>
+</section>
+
+<section class="view" id="v-ueber">
+ <div class="band"><div class="wrap split">
+  <div class="board" id="aboutBoard" style="aspect-ratio:1"></div>
+  <div>
+   <h1 style="font-size:clamp(40px,6vw,64px)">Hi, ich bin <i>Lea</i></h1>
+   <p style="margin-top:20px">Alles hier mache ich selbst. Moos, Zapfen, Weide, getrocknete Hortensien: Was draussen wächst, wird bei mir zu Kränzen, Herzen und kleinen Gärten. Das ist mein Ruhepol.</p>
+   <p class="note">Entwurfstext, nur auf Basis ihrer Instagram-Bio und ihrer Bilder. Ihre Geschichte schreibt Lea selbst.</p>
+   <div class="btns" style="margin-top:18px"><a class="btn" href="#shop">Stücke ansehen</a><a class="btn ghost" href="https://www.instagram.com/creative.with.nature/">Instagram</a></div>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<section class="band green"><div class="wrap news">
+ <div><h2>Neue Stücke zuerst sehen</h2><p class="note" style="margin-top:10px">Kurze Mail, wenn zur neuen Jahreszeit etwas fertig ist. Sonst nichts.</p></div>
+ <form id="newsForm"><input id="nfMail" type="email" placeholder="deine@email.ch" aria-label="E-Mail" required><button class="btn" type="submit">Eintragen</button><div class="ok" id="nfOk">Vorschau: Newsletter noch nicht verbunden.</div></form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><div class="logo">creative <i>with nature</i></div><p class="note" style="margin-top:8px">Naturfloristik von Hand.</p></div>
+ <div><b>Shop</b><a href="#shop">Alle Stücke</a><a href="#lernen">Selber machen</a><a href="#wunschstueck">Wunschstück</a><a href="#ueber">Über Lea</a></div>
+ <div><b>Rechtliches</b><a href="#start">Impressum (folgt)</a><a href="#start">AGB (folgt)</a><a href="#start">Versand &amp; Rückgabe (folgt)</a></div>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Warenkorb">
+ <div class="head"><h2 style="font-size:32px">Dein Korb</h2><button class="x" id="closeCart">Schliessen</button></div>
+ <div id="lines" style="flex:1;overflow:auto;margin-top:12px"></div>
+ <div class="sum"><span>Summe</span><span id="total">CHF 0</span></div>
+ <button class="btn" id="checkout">Zur Kasse</button>
+ <div class="ok" id="coOk" style="margin-top:12px">Vorschau: Hier kommt der Checkout mit TWINT und Karte, selbst gebaut.</div>
+</aside>
+
+<script>
+{
+const K="Kränze & Herzen",M="Moos & Wand",G="Miniaturgärten",T="Tisch & Saison";
+const MAT={[K]:"Weide, Hortensien, Tanne, Zapfen (je nach Stück)",[M]:"Moos, Zapfen, Baumpilz, Holzrahmen",[G]:"Lebende Sukkulenten, Moos, Sand, Steine",[T]:"Saisonale Pflanzen und Naturmaterial"};
+const S=[
+ ["hortensienkranz","Hortensienkranz",K,1,89],["moosbild-zapfen","Moosbild mit Zapfen",M,2,120],["etagere","Gartenetagere",G,3,140],["ilexkranz","Ilexkranz",K,4,75,1],
+ ["wuestenglas","Wüste im Glas",G,5,48],["muschelgarten","Muschelgarten",G,6,42],["schafgarbenkranz","Schafgarbenkranz",K,7,85],["weidenkugel","Frühlingskugel",T,8,58],
+ ["rindenlicht","Rindenlicht",T,9,45],["kleine-wueste","Kleine Wüste",G,10,52],["moospokal","Moospokal",T,12,49],
+ ["spitzenkranz","Weidenkranz mit Spitze",K,13,39],["tuerherz","Türherz",K,14,69,1],["pilzrahmen","Pilzrahmen",M,15,110],["sommertopf","Sommertopf",T,16,68],
+ ["thujakranz","Thuja-Hortensien-Kranz",K,17,92],["kordelvase","Kordelvase",T,18,35],["weidenherz-gross","Grosses Weidenherz",K,19,95],["wichtelbogen","Wichtelbogen",K,20,98],
+ ["moos-wichtel","Moos-Wichtel",T,21,55],["asttipi","Ast-Tipi",G,22,46],["feenhaus","Feenhaus",G,23,78],["moosschale","Moosschale",G,24,64],
+ ["weidenkorb","Weidenkorb mit Moos",T,25,72],["lebensbaum","Lebensbaum-Herz",M,26,130,1],["weidenherz-gelb","Gelbes Weidenherz",K,27,85]
+].map(([id,t,cat,n,p,sold])=>({id,t,cat,img:"img/"+String(n).padStart(2,"0")+".jpg",p,sold:!!sold}));
+const VAR=[{k:"std",n:"So wie abgebildet",d:"Genau dieses Stück",x:0},{k:"gift",n:"Als Geschenk verpackt",d:"Mit handgeschriebener Karte",x:8}];
+const $=s=>document.querySelector(s);
+const chf=n=>"CHF "+n;
+const byId=id=>S.find(w=>w.id===id);
+let cart=[];try{cart=JSON.parse(localStorage.getItem("cwn-cart")||"[]").filter(c=>byId(c.id))}catch(e){}
+let filter="alle",cur=null;
+
+const card=w=>`<a class="card" href="#stueck-${w.id}"><div class="ph"><img src="${w.img}" alt="${w.t}" loading="lazy"></div><h3>${w.t}</h3><div class="meta"><span>${w.cat}</span>${w.sold?'<span class="tag sold">Vergeben</span>':"<b>"+chf(w.p)+"</b>"}</div></a>`;
+const lay=(el,ids,spots,lab=true)=>{el.innerHTML=ids.map(byId).map((w,i)=>{const s=spots[i];return `<a class="pin" href="#stueck-${w.id}" style="left:${s[0]}%;top:${s[1]}%;width:${s[2]}%;height:${s[3]}%;transform:rotate(${s[4]}deg);z-index:${s[5]}"><img src="${w.img}" alt="${w.t}">${lab?"<small>"+w.t+"</small>":""}</a>`}).join("")};
+const SIX=[[4,6,30,46,-5,2],[36,4,28,42,3,3],[67,8,29,44,-3,2],[8,52,28,42,4,4],[38,50,28,42,-4,5],[68,54,28,40,3,4]];
+const THREE=[[6,8,42,54,-5,2],[50,6,42,50,4,3],[26,46,46,48,-2,4]];
+lay($("#heroBoard"),["hortensienkranz","moosbild-zapfen","etagere","weidenherz-gross","pilzrahmen","feenhaus"],SIX);
+lay($("#learnBoard"),["lebensbaum","moosschale","spitzenkranz"],THREE);
+lay($("#slowBoard"),["schafgarbenkranz","weidenkugel","kleine-wueste"],THREE);
+lay($("#lernBoard"),["moosbild-zapfen","weidenherz-gelb","wuestenglas"],THREE);
+lay($("#wishBoard"),["tuerherz","ilexkranz","thujakranz"],THREE);
+lay($("#aboutBoard"),["moospokal","wichtelbogen","muschelgarten"],THREE);
+
+$("#cats").innerHTML=[[K,"Türkränze, Weidenherzen und Bögen. Für jede Jahreszeit.","ab CHF 39","weidenherz-gelb"],[M,"Bilder aus Moos, Zapfen und Baumpilzen. Brauchen kein Giessen.","ab CHF 65","pilzrahmen"],[G,"Kleine Welten in Schale, Glas oder Etagere. Lebend bepflanzt.","ab CHF 42","feenhaus"],[T,"Gestecke, Lichter und Töpfe für Tisch und Fensterbank.","ab CHF 35","rindenlicht"]]
+ .map(([h,p,f,id])=>`<a class="cat" href="#shop" data-f="${h}"><img src="${byId(id).img}" alt=""><div class="t"><h3>${h}</h3><p>${p}</p><b>${f}</b></div></a>`).join("");
+$("#cats").addEventListener("click",e=>{const a=e.target.closest("a[data-f]");if(a)filter=a.dataset.f});
+$("#newGrid").innerHTML=["hortensienkranz","moosbild-zapfen","etagere","ilexkranz"].map(byId).map(card).join("");
+
+$("#offers").innerHTML=[
+ ["Anleitung als PDF","Dein erstes Moosbild","Schritt für Schritt mit Fotos und Materialliste. Einmal gemacht, unbegrenzt verkauft.","CHF 19","moosbild-zapfen"],
+ ["Videokurs","Kränze durchs Jahr","Vier Kränze, einer pro Jahreszeit. Kurze Videos, in eigenem Tempo.","CHF 89","thujakranz"],
+ ["Material-Box","Miniaturgarten zum Selbermachen","Alles drin, was es braucht, plus Video-Anleitung per QR-Code.","CHF 59","feenhaus"],
+ ["Workshop vor Ort","Kranzbinden in kleiner Runde","Ein Nachmittag, sechs Plätze, jede geht mit ihrem Kranz heim.","CHF 85","schafgarbenkranz"]
+].map(([k,h,p,b,id])=>`<div class="offer"><img src="${byId(id).img}" alt=""><div><span class="k">${k}</span><h3>${h}</h3><p>${p}</p><b>${b}</b></div></div>`).join("");
+$("#ladder").innerHTML=[
+ ["Instagram","Reels vom Binden, Vorher-nachher. Kostet nur Zeit.",30],
+ ["Gratis-Anleitung","Gegen E-Mail. So entsteht Leas eigene Liste.",45],
+ ["PDF für CHF 19","Erster Kauf, kleines Risiko für die Kundin.",60],
+ ["Box oder Videokurs","Wer es geschafft hat, will mehr.",78],
+ ["Workshop und Wunschstück","Persönlich, höchster Preis, beste Bindung.",100]
+].map(([h,p,w])=>`<div class="rung"><div class="bar" style="width:${w}%">${h}</div><p>${p}</p></div>`).join("");
+
+const F=["alle","frei",K,M,G,T];
+const renderShop=()=>{
+ $("#chips").innerHTML=F.map(k=>`<button class="chip${k===filter?" on":""}" data-k="${k}">${k==="alle"?"Alle":k==="frei"?"Noch zu haben":k}</button>`).join("");
+ $("#allGrid").innerHTML=S.filter(w=>filter==="alle"||(filter==="frei"?!w.sold:w.cat===filter)).map(card).join("");
+};
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.k;renderShop()});
+
+const sel=()=>VAR.find(v=>v.k===($("#pOpts input:checked")||{}).value)||VAR[0];
+const upd=()=>{$("#pPrice").textContent=chf(cur.p+sel().x)};
+const renderProd=w=>{
+ cur=w;$("#pImg").src=w.img;$("#pImg").alt=w.t;$("#pTitle").textContent=w.t;$("#pCat").textContent=w.cat;$("#pMat").textContent=MAT[w.cat];
+ $("#pOpts").innerHTML=VAR.map((v,i)=>`<label class="opt"><input type="radio" name="var" value="${v.k}"${i?"":" checked"}${w.sold?" disabled":""}><span><b>${v.n}</b><small>${v.d}</small></span><span class="p">${chf(w.p+v.x)}</span></label>`).join("");
+ $("#addBtn").disabled=w.sold;$("#addBtn").textContent=w.sold?"Schon vergeben":"In den Korb";$("#addBtn").style.opacity=w.sold?.5:1;
+ upd();
+};
+$("#pOpts").addEventListener("change",upd);
+
+const save=()=>{try{localStorage.setItem("cwn-cart",JSON.stringify(cart))}catch(e){}};
+const renderCart=()=>{
+ $("#count").textContent=cart.length;
+ $("#lines").innerHTML=cart.length?cart.map((c,i)=>{const w=byId(c.id);return `<div class="line"><img src="${w.img}" alt=""><div><b>${w.t}</b><br><span class="note">${c.n}</span><br><button class="x" data-i="${i}">Entfernen</button></div><b style="white-space:nowrap">${chf(c.p)}</b></div>`}).join(""):'<p class="note">Noch leer. Schau dich im Shop um.</p>';
+ $("#total").textContent=chf(cart.reduce((a,c)=>a+c.p,0));
+};
+const open=v=>{$("#drawer").classList.toggle("on",v);$("#shade").classList.toggle("on",v)};
+$("#addBtn").addEventListener("click",()=>{if(cur.sold)return;const v=sel();if(!cart.some(c=>c.id===cur.id)){cart.push({id:cur.id,n:v.n,p:cur.p+v.x});save();renderCart()}open(true)});
+$("#lines").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;cart.splice(+b.dataset.i,1);save();renderCart()});
+$("#cartbtn").addEventListener("click",()=>open(true));
+$("#closeCart").addEventListener("click",()=>open(false));
+$("#shade").addEventListener("click",()=>open(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")open(false)});
+$("#checkout").addEventListener("click",()=>{$("#coOk").style.display="block"});
+[["#wishForm","#wfOk"],["#newsForm","#nfOk"],["#leadForm","#lfOk"]].forEach(([f,o])=>$(f).addEventListener("submit",e=>{e.preventDefault();$(o).style.display="block"}));
+
+const route=()=>{
+ const h=location.hash.slice(1)||"start";let v=h;
+ if(h.startsWith("stueck-")){const w=byId(h.slice(7));if(w){v="stueck";renderProd(w)}else v="shop"}
+ if(h==="anfrage")v="wunschstueck";
+ if(h==="angebote")v="lernen";
+ if(!document.getElementById("v-"+v))v="start";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="stueck"&&a.dataset.v==="shop")));
+ if(v==="shop")renderShop();
+ if(h==="anfrage"||h==="angebote")document.getElementById(h).scrollIntoView();else window.scrollTo(0,0);
+};
+window.addEventListener("hashchange",route);
+renderCart();route();
+}
+</script>
+</body>
+</html>
